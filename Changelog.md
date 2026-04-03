@@ -4,6 +4,37 @@ Notable documentation milestones and wiki updates. Newest entries first.
 
 ---
 
+## 2026-04-03 — Engine Fixes, v2.0.0 Releases, Branch Cleanup
+
+### uiao-core Test Suite
+- Fixed all **19 test failures** → 364 passed, 0 failed
+- Control library tests: updated for `control-id` (hyphenated) YAML schema
+- Integration tests: fixed import names (`build_docs/oscal/poam/charts`)
+- E2E tests: corrected `build_docs()` API kwargs
+- Local sync tests: properly mocked HTTP calls
+- Created `scripts/html_template.html` (Pandoc template, Microsoft Learn brand)
+
+### Dependency Cleanup
+- Removed MkDocs, mkdocs-material, mkdocs-mermaid2-plugin, pymdown-extensions from `pyproject.toml`
+- Updated Documentation URL to point to uiao-docs rendered site
+- Removed `mkdocs.yml`, `requirements.txt`, `_extensions/uiao-filters/` from repo
+- Removed 5 duplicated root `.md` files (FORMAT-CANON, USAGE, AGENTS, UIAO-MEMORY, UIAO-7DAY-GRADING-RUBRIC)
+
+### v2.0.0 Releases
+- Tagged [v2.0.0 on uiao-docs](https://github.com/WhalerMike/uiao-docs/releases/tag/v2.0.0) — SSOT enforcement, 44 PlantUML diagrams, structured navigation
+- Tagged [v2.0.0 on uiao-core](https://github.com/WhalerMike/uiao-core/releases/tag/v2.0.0) — engine focus, 364 tests green, cleaned dependencies
+
+### Branch Cleanup
+- Pruned **45 stale branches** from uiao-core (47 → 2: `main` + `gh-pages`)
+- All were old Copilot PR branches that had been merged or abandoned
+
+### Repo Descriptions Updated
+- uiao-docs: "UIAO Modernization Atlas — canonical documentation, Quarto pipeline, YAML schemas"
+- uiao-core: "UIAO generation engine — OSCAL output, adapter framework, Python tooling, drift detection"
+- Branch protection enabled on both repos
+
+---
+
 ## 2026-04-03 — PlantUML Diagrams & Cross-Repo Sync
 
 ### PlantUML Diagrams
