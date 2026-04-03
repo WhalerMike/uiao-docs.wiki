@@ -4,7 +4,38 @@ Notable documentation milestones and wiki updates. Newest entries first.
 
 ---
 
-## 2026-04-03
+## 2026-04-03 — Repository Cleanup
+
+### Broken Link Fixes
+- Fixed 13 broken `.md` cross-references in `.qmd` files → updated to `.qmd` extensions
+- Affected files: `index.qmd`, `00_ControlPlaneArchitecture.qmd`, `02_CanonSpecification.qmd`, `20_AdapterContract.qmd`, `0005-dev-repo-promotion-workflow.qmd` (×2), `0004-final-migration-lint-dry-and-pilot-packaging.qmd` (×2)
+
+### GFM Duplicate Removal
+- Removed 13 leftover GFM duplicate files (`docs/*-gfm.qmd` variants)
+- Repository reduced from 137 to 124 `.qmd` files — no content lost, only duplicates removed
+
+### Workflow Cleanup
+- Disabled 12 legacy/redundant GitHub Actions workflows (set to `workflow_dispatch` only with `# DEPRECATED` header)
+  - `ai-security-audit.yml`, `canon-validation.yml`, `ci.yml`, `deploy.yml`, `drift-detection.yml`, `generate-artifacts.yml`, `generate-docs.yml`, `generate_artifacts.yml`, `lint.yml`, `render-and-insert-diagrams.yml`, `publish.yml`, `push-adapters-workflow.yml`
+  - `rename-visuals.yml` annotated as deprecated (already `workflow_dispatch`)
+- 9 active workflows remain: `build-docs.yml`, `pr-preview.yml`, `security-scan.yml`, `changelog.yml`, `verify-signatures.yml`, `repo-hygiene.yml`, `compliance-mapping.yml`, `crosswalk-regeneration.yml`, `validate-workflow-serialization.yml`
+
+### Styled Reference Templates
+- Replaced placeholder `data/docx-reference.docx` with styled Microsoft Learn template
+  - Calibri font family, navy (#1B3A5C) headings, styled code blocks, table headers
+  - Heading 1–4, Body Text, Code, Table Header, Table Cell, TOC, Block Quote, Footer styles
+- Replaced placeholder `data/pptx-reference.pptx` with styled branded template
+  - 16:9 aspect ratio, navy header bars, teal (#0078D4) accents
+  - 5 slide layouts: Title Slide, Section Header, Title & Content, Two Content, Blank
+
+### Wiki Expanded
+- Expanded wiki from 16 to 25 pages across 5 sections
+- Added Wave 2 pages: Control Planes, Zero Trust, Vendor Stack, OSCAL Mapping, Roadmap, Repo Structure, Contributing, Workflow Cleanup Guide, Governance & Drift Detection
+- Reorganized sidebar navigation into structured sections
+
+---
+
+## 2026-04-03 — Initial Setup
 
 ### Wiki Created
 - Created wiki with 16 pages covering contributors, governance, stakeholders, and operations
