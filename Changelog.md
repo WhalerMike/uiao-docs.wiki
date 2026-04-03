@@ -4,6 +4,29 @@ Notable documentation milestones and wiki updates. Newest entries first.
 
 ---
 
+## 2026-04-03 — PlantUML Diagrams & Cross-Repo Sync
+
+### PlantUML Diagrams
+- Replaced **44 Mermaid TODO placeholders** with server-rendered PlantUML PNG images across 23 `.qmd` files
+- Consistent styling: white background `#FFFFFF`, navy borders `#1B3A5C`, light blue fills `#E8F0FE`
+- Two conversion types: Mermaid source → PlantUML syntax, and context-inferred diagrams for v1.0 files
+- 8 Gemini AI image placeholders in `leadership_briefing_v1.0.qmd` remain for future AI generation
+
+### Cross-Repo Data Sync
+- Created `sync-data-to-core.yml` workflow — pushes `data/` changes to `uiao-core` on every `main` push
+- Requires `UIAO_CORE_SYNC_TOKEN` secret (PAT with repo scope)
+- Ensures `uiao-docs/data/` remains the SSOT for YAML schemas while `uiao-core` stays functional
+- Added `uiao-core/data/README.md` documenting the sync relationship
+
+### uiao-core Reference Fixes
+- Updated `PROJECT-CONTEXT.md` to reference `uiao-docs` for documentation
+- Simplified `_quarto.yml` (docs rendering moved to uiao-docs)
+- Updated `canon/DIAGRAM-STANDARDS.md` (Mermaid CLI → PlantUML)
+- Fixed `scripts/generate_diagrams.py` and `quarto_pre_render.py` paths
+- Added uiao-docs context notes to 6 Jinja2 templates
+
+---
+
 ## 2026-04-03 — SSOT Enforcement & Wiki Overhaul
 
 ### SSOT Enforcement (Cross-Repo)
