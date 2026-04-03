@@ -7,11 +7,15 @@ Notable documentation milestones and wiki updates. Newest entries first.
 ## 2026-04-03 — Engine Fixes, v2.0.0 Releases, Branch Cleanup
 
 ### uiao-core Test Suite
-- Fixed all **19 test failures** → 364 passed, 0 failed
+- Fixed all **22 test failures** → **379 passed, 0 failed** (was 345 passed, 22 failed)
 - Control library tests: updated for `control-id` (hyphenated) YAML schema
 - Integration tests: fixed import names (`build_docs/oscal/poam/charts`)
 - E2E tests: corrected `build_docs()` API kwargs
 - Local sync tests: properly mocked HTTP calls
+- E2E atlas flow: fixed NetworkEnforcer class/method names, mocked vManage session
+- Overlay loader: fixed imports from uiao_core.generators.docs, OVERLAYS_DIR monkeypatch
+- CyberArk sync: fixed mock data file path resolution
+- Updated 3 workflows to use pyproject.toml instead of deleted requirements.txt
 - Created `scripts/html_template.html` (Pandoc template, Microsoft Learn brand)
 
 ### Dependency Cleanup
