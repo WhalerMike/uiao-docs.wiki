@@ -1,72 +1,24 @@
 # CI/CD Pipeline
 
-The repository has 25 GitHub Actions workflows. This page catalogs each one, its trigger, and its current status.
+The repository has **5 active workflows** and **16 disabled (deprecated) workflows**. This page describes the active workflows, the build pipeline flow, and key operational notes.
 
-## Primary Workflows (Active)
-
-These are the workflows that run regularly and are essential to the documentation pipeline.
-
-### Build and Deploy
+## Active Workflows
 
 | Workflow | File | Trigger | Purpose |
-|----------|------|---------|---------|
+|----------|------|---------|---------| 
 | **Build and Deploy Documentation** | `build-docs.yml` | Push to `main` | Renders all `.qmd` → HTML via Quarto, deploys to [GitHub Pages](https://whalermike.github.io/uiao-docs/docs/index.html) |
 | **PR Documentation Preview** | `pr-preview.yml` | Pull request | Renders HTML preview, uploads as artifact for review |
-
-### Validation and Quality
-
-| Workflow | File | Trigger | Purpose |
-|----------|------|---------|---------|
-| **CI** | `ci.yml` | Push to `main` | General continuous integration checks |
-| **Canon Validation** | `canon-validation.yml` | PR (paths: data/) | Validates YAML canon schemas against expected structure |
-| **Lint** | `lint.yml` | Push to `main` | Linting checks on source files |
-| **Repository Hygiene** | `repo-hygiene.yml` | PR + Push | General repo cleanliness checks |
-| **Validate Workflow Serialization** | `validate-workflow-serialization.yml` | Push to `main` | Ensures workflow files are well-formed |
-
-### Security
-
-| Workflow | File | Trigger | Purpose |
-|----------|------|---------|---------|
-| **AI Security Audit** | `ai-security-audit.yml` | Push to `main` | AI-driven security review of changes |
-| **Security Scan** | `security-scan.yml` | Push to `main` | Automated security scanning |
-| **Verify Commit Signatures** | `verify-signatures.yml` | PR to `main` | Ensures commits are signed |
-
-### Documentation Generation
-
-| Workflow | File | Trigger | Purpose |
-|----------|------|---------|---------|
-| **Generate UIAO Documents** | `generate-docs.yml` | Push to `main` | Generates documents from YAML data schemas |
-| **Generate Artifacts** | `generate-artifacts.yml` | Push + manual | Produces compiled documentation artifacts |
-| **Generate Pitch Artifacts** | `generate_artifacts.yml` | Push to `main` | Generates pitch/presentation artifacts |
-| **Render & Insert Diagrams** | `render-and-insert-diagrams.yml` | Push + manual | Renders diagrams and inserts them into documents |
-
-### Compliance and Governance
-
-| Workflow | File | Trigger | Purpose |
-|----------|------|---------|---------|
-| **Compliance Mapping** | `compliance-mapping.yml` | PR (paths: data/) | Validates compliance crosswalk data |
-| **Crosswalk Regeneration** | `crosswalk-regeneration.yml` | Push to `main` | Regenerates compliance crosswalk documents |
-| **Drift Detection** | `drift-detection.yml` | Weekly (Mon 06:00 UTC) | Detects configuration drift from baseline |
-
-### Automation
-
-| Workflow | File | Trigger | Purpose |
-|----------|------|---------|---------|
 | **Generate Changelog** | `changelog.yml` | Push to `main` | Auto-generates changelog from commits |
-| **Create Roadmap Issues** | `create-roadmap-issues.yml` | Manual | Creates GitHub Issues from roadmap YAML data |
-| **Bootstrap Adapter Layer** | `push-adapters-workflow.yml` | Manual | Scaffolds adapter documentation structure |
-| **Rename Visual Assets** | `rename-visuals.yml` | Manual | Batch-renames visual assets to canonical names |
+| **Repository Hygiene** | `repo-hygiene.yml` | PR + push to `main` | Link validation, structure checks, general repo cleanliness |
+| **Verify Commit Signatures** | `verify-signatures.yml` | PR to `main` | Ensures all commits are signed |
 
-## Legacy / Disabled Workflows
+## Disabled Workflows
 
-| Workflow | File | Status | Notes |
-|----------|------|--------|-------|
-| **Deploy Modernization Atlas** | `deploy-docs.yml` | DISABLED | Replaced by `build-docs.yml` (Quarto pipeline) |
-| **Build and Deploy UIAO Docs** | `docs.yml` | DISABLED | Replaced by `build-docs.yml` (Quarto pipeline) |
-| **UDC Pipeline (AI Enhanced)** | `deploy.yml` | Active but separate | Gemini Imagen diagram generation + Pandoc compilation (pre-Quarto pipeline) |
-| **Publish to PyPI** | `publish.yml` | Active | Triggers on GitHub Release (for uiao-core package) |
+16 workflows have been disabled as part of the April 2026 cleanup. Each is set to `workflow_dispatch` only and carries a `# DEPRECATED` header. They are retained for reference but do not run automatically.
 
-## How the Build Pipeline Works
+For the full cleanup history, see [Workflow Cleanup Guide](Workflow-Cleanup-Guide).
+
+## Build Pipeline Flow
 
 ```
 Push to main
@@ -80,19 +32,40 @@ build-docs.yml
     ├─ Upload _site/ as Pages artifact
     │
     ▼
-deploy (GitHub Pages)
+GitHub Pages deployment
     │
     ▼
 https://whalermike.github.io/uiao-docs/
 ```
 
-## Workflow Notes
+## PR Preview Flow
 
-- **No TinyTeX in CI**: The build pipeline only renders HTML. DOCX/PPTX/PDF are local-only formats.
-- **Concurrency**: The `build-docs.yml` workflow uses a concurrency group (`pages`) to prevent overlapping deployments.
-- **Copilot activity**: GitHub Copilot has pushed commits affecting several workflows. Legacy workflows may need cleanup.
+```
+Pull request opened or updated
+    │
+    ▼
+pr-preview.yml
+    │
+    ├─ Checkout PR branch
+    ├─ quarto render --to html
+    ├─ Upload _site/ as workflow artifact
+    │
+    ▼
+Download artifact from workflow run summary to review locally
+```
+
+## Operational Notes
+
+**HTML only in CI.** The build pipeline renders HTML exclusively. DOCX, PPTX, and PDF are local-only formats — they require TinyTeX or Pandoc locally and are not built in CI. See [Rendering Locally](Rendering-Locally) for local format rendering.
+
+**Concurrency group.** `build-docs.yml` uses a concurrency group (`pages`) to prevent overlapping deployments. If a deploy is queued when a new push lands, the queued run is cancelled and the new one starts.
+
+**Commit signing.** `verify-signatures.yml` runs on every PR to `main`. Unsigned commits will fail the check. See [Contributing Guidelines](Contributing-Guidelines) for how to configure commit signing locally.
+
+**Repo hygiene.** `repo-hygiene.yml` runs the `scripts/check_links.py` link validator and `scripts/validate_directory.py` structure validator. See [Governance and Drift Detection](Governance-and-Drift-Detection) for how to run these locally before pushing.
 
 ## Related
 
+- [Workflow Cleanup Guide](Workflow-Cleanup-Guide) — cleanup history and rationale for active workflows
 - [Troubleshooting](Troubleshooting) — CI/CD failure resolution
-- [Getting Started](Getting-Started) — local setup
+- [Rendering Locally](Rendering-Locally) — local build setup

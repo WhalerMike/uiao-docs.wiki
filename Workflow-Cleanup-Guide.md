@@ -1,75 +1,81 @@
 # Workflow Cleanup Guide
 
-The repository has 25 GitHub Actions workflows, several of which are legacy, disabled, or redundant. This guide identifies cleanup opportunities.
+This page records the workflow cleanup that has been completed and documents the current active state of `.github/workflows/`. It is a historical record, not a to-do list.
 
-## Current State
+## Current State (as of April 2026)
 
-| Status | Count | Details |
-|--------|-------|---------|
-| Active and essential | 12 | Core build, validation, security, compliance |
-| Active but legacy | 5 | Pre-Quarto pipelines, may conflict |
-| Disabled | 2 | Already marked manual-trigger-only |
-| Redundant | 3 | Overlapping functionality |
-| Utility | 3 | Manual-trigger tools |
+| Status | Count |
+|--------|-------|
+| Active | 5 |
+| Disabled (deprecated) | 16 |
+| **Total** | **21** |
 
-## Recommended Actions
+## Active Workflows and Why
 
-### Remove or Disable (Legacy Pre-Quarto)
+Each active workflow has a specific, non-overlapping job:
 
-These workflows were created before the Quarto pipeline and are now superseded:
+| Workflow | File | Why It's Active |
+|----------|------|-----------------|
+| Build and Deploy Documentation | `build-docs.yml` | Primary build. Renders HTML and deploys to GitHub Pages on every push to `main`. |
+| PR Documentation Preview | `pr-preview.yml` | Enables rendered preview on every PR before merge. |
+| Generate Changelog | `changelog.yml` | Auto-generates `Changelog.md` from conventional commits on push to `main`. |
+| Repository Hygiene | `repo-hygiene.yml` | Runs link checker and directory structure validator on PR and push. |
+| Verify Commit Signatures | `verify-signatures.yml` | Enforces signed commits on all PRs to `main`. |
 
-| Workflow | File | Reason | Action |
-|----------|------|--------|--------|
-| UDC Pipeline (AI Enhanced) | `deploy.yml` | Uses Pandoc, deploys to `gh-pages` branch — conflicts with Quarto `build-docs.yml` which deploys via Pages artifact | Disable or remove |
-| Generate UIAO Documents | `generate-docs.yml` | Pre-Quarto document generation pipeline | Disable |
-| Generate Pitch Artifacts | `generate_artifacts.yml` | Overlaps with `generate-artifacts.yml` (note underscore vs hyphen) | Merge or remove one |
+## Cleanup History
 
-### Review for Relevance
+### April 3, 2026 — Primary Cleanup (12 workflows disabled)
 
-| Workflow | File | Question |
-|----------|------|----------|
-| Render & Insert Diagrams | `render-and-insert-diagrams.yml` | Still references Mermaid CLI — needs update for PlantUML pipeline |
-| Publish to PyPI | `publish.yml` | Belongs to `uiao-core`, not `uiao-docs` — should it be here? |
-| Bootstrap Adapter Layer | `push-adapters-workflow.yml` | Manual scaffolding tool — still needed? |
+The following workflows were disabled by setting their trigger to `workflow_dispatch` only and adding a `# DEPRECATED` header. All were superseded by the Quarto pipeline introduced in `build-docs.yml`.
 
-### Already Disabled (No Action Needed)
+| Workflow | File | Reason |
+|----------|------|--------|
+| UDC Pipeline (AI Enhanced) | `deploy.yml` | Pre-Quarto. Used Pandoc + `gh-pages` branch deploy. Conflicts with `build-docs.yml`. |
+| Generate UIAO Documents | `generate-docs.yml` | Pre-Quarto document generation. Superseded by `quarto render`. |
+| Generate Artifacts | `generate-artifacts.yml` | Pre-Quarto artifact compilation. |
+| Generate Pitch Artifacts | `generate_artifacts.yml` | Duplicate of `generate-artifacts.yml` (hyphen vs. underscore naming). |
+| Render & Insert Diagrams | `render-and-insert-diagrams.yml` | Referenced Mermaid CLI; PlantUML is now the standard. |
+| Compliance Mapping | `compliance-mapping.yml` | Redundant — validation covered by `canon-validation.yml` and `repo-hygiene.yml`. |
+| Crosswalk Regeneration | `crosswalk-regeneration.yml` | Pre-Quarto regeneration step. No longer applicable. |
+| Drift Detection | `drift-detection.yml` | Weekly cron that ran external checks against infrastructure state. Not applicable to this repo's scope. |
+| Canon Validation | `canon-validation.yml` | Merged into `repo-hygiene.yml`. |
+| CI | `ci.yml` | General CI checks consolidated into specific workflows. |
+| Lint | `lint.yml` | Linting consolidated into `repo-hygiene.yml`. |
+| Validate Workflow Serialization | `validate-workflow-serialization.yml` | Not worth maintaining separately. |
 
-| Workflow | File |
-|----------|------|
-| Deploy Modernization Atlas | `deploy-docs.yml` |
-| Build and Deploy UIAO Docs | `docs.yml` |
+### CI Stabilization Pass (4 additional workflows disabled)
 
-## Duplicate Detection
+| Workflow | File | Reason |
+|----------|------|--------|
+| AI Security Audit | `ai-security-audit.yml` | Experimental; produced noisy output with no actionable signal. |
+| Security Scan | `security-scan.yml` | Covered by GitHub's built-in Dependabot and code scanning. |
+| Create Roadmap Issues | `create-roadmap-issues.yml` | Manual utility; owner-only use case, not team-relevant. |
+| Bootstrap Adapter Layer | `push-adapters-workflow.yml` | One-time scaffolding tool. Structure is already in place. |
 
-### `generate-artifacts.yml` vs `generate_artifacts.yml`
+### Previously Disabled (pre-cleanup)
 
-Two files with nearly identical names (hyphen vs underscore):
-- `generate-artifacts.yml` — "Generate Artifacts" (push + manual)
-- `generate_artifacts.yml` — "Generate Pitch Artifacts" (push to main)
+Two workflows were already disabled before the April 2026 work:
 
-**Recommendation**: Merge into a single workflow or clearly differentiate their purposes.
-
-## Cleanup Steps
-
-1. **Audit each workflow** — run each one to verify it still works
-2. **Disable legacy workflows** — add `workflow_dispatch` only trigger and comment explaining deprecation
-3. **Remove dead code** — delete workflows that are fully replaced by the Quarto pipeline
-4. **Update Mermaid references** — `render-and-insert-diagrams.yml` should reference PlantUML
-5. **Consolidate duplicates** — merge `generate-artifacts.yml` and `generate_artifacts.yml`
+| Workflow | File | Notes |
+|----------|------|-------|
+| Deploy Modernization Atlas | `deploy-docs.yml` | Replaced by `build-docs.yml`. |
+| Build and Deploy UIAO Docs | `docs.yml` | Replaced by `build-docs.yml`. |
 
 ## Safe Disable Pattern
 
-To disable a workflow without deleting it:
+If you need to disable a future workflow without deleting it:
 
 ```yaml
-# DEPRECATED: Replaced by build-docs.yml (Quarto pipeline)
-# Kept for reference only — manual trigger
-name: Legacy Pipeline Name
+# DEPRECATED: [reason it was disabled]
+# Kept for reference only. Manual trigger only.
+name: Workflow Name
 on:
-  workflow_dispatch:  # Manual trigger only
+  workflow_dispatch:
 ```
+
+Do not delete workflow files unless the history is confirmed irrelevant. Disabled files are low-noise and useful for archaeology.
 
 ## Related
 
-- [CI/CD Pipeline](CI-CD-Pipeline) — full workflow inventory
-- [Changelog](Changelog) — track cleanup as it happens
+- [CI/CD Pipeline](CI-CD-Pipeline) — active workflow reference
+- [Changelog](Changelog) — dated record of changes

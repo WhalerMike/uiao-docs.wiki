@@ -1,5 +1,8 @@
 ### [Home](Home)
 
+**Policy**
+- [Repository Ownership & SSOT Policy](Repository-Ownership-and-SSOT-Policy)
+
 **Getting Started**
 - [Getting Started](Getting-Started)
 - [Rendering Locally](Rendering-Locally)
@@ -7,30 +10,19 @@
 - [Contributing Guidelines](Contributing-Guidelines)
 - [Repository Structure](Repository-Structure)
 
-**Architecture**
-- [Project Overview](Project-Overview)
-- [Control Planes](Control-Planes)
-- [Zero Trust Architecture](Zero-Trust-Architecture)
-- [Vendor Technology Stack](Vendor-Technology-Stack)
+**Working With**
 - [Working with Adapters](Working-with-Adapters)
+- [Diagram Standards](Diagram-Standards)
 
-**Governance & Compliance**
+**Standards**
 - [Style Guide Summary](Style-Guide-Summary)
 - [Format Decision Matrix](Format-Decision-Matrix)
-- [Diagram Standards](Diagram-Standards)
-- [Compliance Mapping](Compliance-Mapping)
-- [OSCAL Integration](OSCAL-Integration)
-- [Governance and Drift Detection](Governance-and-Drift-Detection)
-
-**Reference**
-- [Glossary](Glossary)
 - [YAML Data Schemas](YAML-Data-Schemas)
 - [Architecture Decision Records](Architecture-Decision-Records)
-- [Modernization Roadmap](Modernization-Roadmap)
 
 **Operations**
 - [CI/CD Pipeline](CI-CD-Pipeline)
 - [Workflow Cleanup Guide](Workflow-Cleanup-Guide)
+- [Governance and Drift Detection](Governance-and-Drift-Detection)
 - [Troubleshooting](Troubleshooting)
-- [Meeting Notes](Meeting-Notes)
 - [Changelog](Changelog)

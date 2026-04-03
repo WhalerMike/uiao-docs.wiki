@@ -1,74 +1,58 @@
 # UIAO Documentation Wiki
 
-Welcome to the **Unified Identity & Access Operations (UIAO)** documentation wiki — the companion knowledge base for the [uiao-docs repository](https://github.com/WhalerMike/uiao-docs).
+This wiki is the operational guide for contributors to the [uiao-docs repository](https://github.com/WhalerMike/uiao-docs). It covers workflows, setup, CI/CD, and troubleshooting — not architecture, compliance theory, or documentation content. Those live in the [rendered site](https://whalermike.github.io/uiao-docs/docs/index.html).
 
 ## Quick Links
 
 | Resource | Description |
 |----------|-------------|
-| [Live Documentation Site](https://whalermike.github.io/uiao-docs/docs/index.html) | Rendered HTML documentation (auto-deployed from main) |
-| [Repository](https://github.com/WhalerMike/uiao-docs) | Source of truth — Quarto `.qmd` files, YAML data schemas, CI/CD workflows |
-| [uiao-core](https://github.com/WhalerMike/uiao-core) | Core codebase — YAML canon, OSCAL generation, adapter framework |
+| [Live Documentation Site](https://whalermike.github.io/uiao-docs/docs/index.html) | Rendered HTML — auto-deployed from `main` |
+| [uiao-docs repository](https://github.com/WhalerMike/uiao-docs) | Quarto `.qmd` source files, YAML data schemas, CI/CD workflows |
+| [uiao-core repository](https://github.com/WhalerMike/uiao-core) | OSCAL generation engine, adapter framework, Python code |
+| [Repository Ownership & SSOT Policy](Repository-Ownership-and-SSOT-Policy) | **Start here** — who owns what and where things live |
 
-## What Is This Wiki For?
+## What This Wiki Is (and Is NOT)
 
-This wiki serves as a **living operational guide** for contributors, reviewers, and stakeholders. While the main repository holds the canonical documentation (rendered via Quarto), this wiki covers:
+**This wiki covers:**
+- How to set up, render, and contribute to the project
+- How the CI/CD pipeline works and how to debug it
+- Operational standards: style, format, diagram conventions, ADRs
+- Troubleshooting common build and render failures
 
-- **How-to guides** for common tasks (rendering locally, adding new documents, working with adapters)
-- **Architecture explainers** for Zero Trust, control planes, and the vendor stack
-- **Governance** standards, compliance mappings, and drift detection
-- **Onboarding** for new team members and contributors
-- **Troubleshooting** common build, render, and CI/CD issues
-- **Glossary** of UIAO-specific terminology
+**This wiki does not cover:**
+- Architecture concepts — see the [rendered site](https://whalermike.github.io/uiao-docs/docs/index.html)
+- Compliance mappings, Zero Trust theory, or control planes — those are canon documents
+- Vendor technology descriptions — see `vendor_stack_v1.0.qmd` in the rendered site
+- Glossary definitions — see `11_GlossaryAndDefinitions.qmd` in the rendered site
+- Modernization roadmap or timeline — see `08_ModernizationTimeline.qmd` in the rendered site
 
-## Documentation Pipeline
+If you are looking for documentation content rather than contributor tooling, go to the [rendered site](https://whalermike.github.io/uiao-docs/docs/index.html).
 
-The UIAO documentation pipeline uses **Quarto** to produce multi-format output from a single source:
+## Page Index
 
-```
-.qmd source files → Quarto → HTML (GitHub Pages)
-                            → DOCX (styled via reference template)
-                            → PPTX (styled via reference template)
-```
-
-- **Diagrams**: PlantUML (server-rendered PNG) and Gemini AI-generated images
-- **Style authority**: `data/style-guide.yml` → `docs/STYLE-GUIDE.qmd`
-- **Format decisions**: `data/format-decision-matrix.yml`
-- **CI/CD**: Pushes to `main` auto-build and deploy to GitHub Pages
-
-## Wiki Pages
+### Policy
+- [Repository Ownership & SSOT Policy](Repository-Ownership-and-SSOT-Policy) — who owns what, duplication rules, where things live
 
 ### Getting Started
 - [Getting Started](Getting-Started) — local setup, clone, first render
 - [Rendering Locally](Rendering-Locally) — HTML, DOCX, PPTX render workflows
 - [Adding a New Document](Adding-a-New-Document) — create `.qmd` files with correct frontmatter
 - [Contributing Guidelines](Contributing-Guidelines) — branch workflow, commit conventions, PR process
-- [Repository Structure](Repository-Structure) — detailed map of every directory and key file
+- [Repository Structure](Repository-Structure) — directory layout and key files
 
-### Architecture
-- [Project Overview](Project-Overview) — non-technical summary of UIAO
-- [Control Planes](Control-Planes) — the six planes: Identity, Addressing, Overlay, Telemetry, Management, Governance
-- [Zero Trust Architecture](Zero-Trust-Architecture) — CISA ZT maturity, trust chain, perimeter collapse
-- [Vendor Technology Stack](Vendor-Technology-Stack) — Microsoft, Cisco, Infoblox, ServiceNow, Splunk
-- [Working with Adapters](Working-with-Adapters) — adapter subsystem guide
-
-### Governance and Compliance
-- [Style Guide Summary](Style-Guide-Summary) — tone, formatting, frozen definitions
-- [Format Decision Matrix](Format-Decision-Matrix) — when to use which documentation style
+### Working With
+- [Working with Adapters](Working-with-Adapters) — adapter subsystem contributor guide
 - [Diagram Standards](Diagram-Standards) — PlantUML and Gemini conventions
-- [Compliance Mapping](Compliance-Mapping) — FedRAMP, NIST, CISA Zero Trust crosswalks
-- [OSCAL Integration](OSCAL-Integration) — machine-readable compliance artifacts
-- [Governance and Drift Detection](Governance-and-Drift-Detection) — the governance loop, KSIs, remediation
 
-### Reference
-- [Glossary](Glossary) — canonical UIAO terminology
-- [YAML Data Schemas](YAML-Data-Schemas) — all 30 YAML data files inventoried
+### Standards
+- [Style Guide Summary](Style-Guide-Summary) — tone, formatting rules, frozen definitions
+- [Format Decision Matrix](Format-Decision-Matrix) — when to use which output format
+- [YAML Data Schemas](YAML-Data-Schemas) — inventory of all 30 YAML files in `data/`
 - [Architecture Decision Records](Architecture-Decision-Records) — ADR index and template
-- [Modernization Roadmap](Modernization-Roadmap) — TIC 3.0 phases and Phase 5 operations
 
 ### Operations
-- [CI/CD Pipeline](CI-CD-Pipeline) — all 25 workflows cataloged
-- [Workflow Cleanup Guide](Workflow-Cleanup-Guide) — legacy workflow audit and recommendations
+- [CI/CD Pipeline](CI-CD-Pipeline) — active workflows and build pipeline reference
+- [Workflow Cleanup Guide](Workflow-Cleanup-Guide) — cleanup history and current active workflow rationale
+- [Governance and Drift Detection](Governance-and-Drift-Detection) — how to run drift checks and repo hygiene
 - [Troubleshooting](Troubleshooting) — common errors and fixes
-- [Meeting Notes](Meeting-Notes) — working-group decisions log
 - [Changelog](Changelog) — documentation milestones
