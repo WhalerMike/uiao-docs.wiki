@@ -4,6 +4,32 @@ Notable documentation milestones and wiki updates. Newest entries first.
 
 ---
 
+## 2026-04-03 — SSOT Enforcement & Wiki Overhaul
+
+### SSOT Enforcement (Cross-Repo)
+- **Removed 91 duplicated documentation files from `uiao-core/docs/`** (-19,064 lines)
+  - All 22 numbered canon documents (00–20), all Phase 5 docs, all v1.0 specs, all adapters, ADRs, governance, and supporting docs were exact copies of files in `uiao-docs`
+  - `02_CanonSpecification` had already diverged between repos — confirming drift risk
+  - `uiao-core/docs/` now contains only non-document assets (images, pitch deck, planner CSV)
+- Added `uiao-core/docs/README.md` pointing to `uiao-docs` as canonical source
+- **Rewrote `uiao-core/README.md`**: now describes itself as "Generation Engine & Adapter Framework" (not "Canonical Repository")
+- **Rewrote `uiao-docs/README.md`**: asserts canon ownership, adds ownership table, removes old shared README that was identical to uiao-core's
+- Both READMEs now link to the [SSOT Policy](Repository-Ownership-and-SSOT-Policy) wiki page
+
+### Wiki Overhaul
+- **Slimmed wiki from 25 to 17 pages** (net -723 lines)
+- Created [Repository Ownership & SSOT Policy](Repository-Ownership-and-SSOT-Policy) page — definitive ownership table, duplication rule, decision tree for new content
+- **Deleted 9 pages** that duplicated the canon/rendered site:
+  - Project Overview, Control Planes, Zero Trust Architecture, Vendor Technology Stack, Compliance Mapping, OSCAL Integration, Modernization Roadmap, Glossary, Meeting Notes
+- Rewrote Home page (operational scope only, explicit "is/is-not" section)
+- Restructured sidebar with new Policy section
+- Updated CI/CD Pipeline page (5 active / 16 disabled)
+- Converted Workflow Cleanup Guide to historical record
+- Rewrote Governance and Drift Detection (operational procedures only, no architecture theory)
+- Updated Repository Structure (124 .qmd files, 5 active workflows)
+
+---
+
 ## 2026-04-03 — CI Stabilization & Navigation
 
 ### Workflow Stabilization
