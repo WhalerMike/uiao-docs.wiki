@@ -4,6 +4,23 @@ Notable documentation milestones and wiki updates. Newest entries first.
 
 ---
 
+## 2026-04-04 — Value-Focused Content & Homepage Rewrite
+
+### Homepage Rewrite
+- Rewrote `index.qmd` from a technical CLI demo page to a **Value Proposition landing page**
+- New structure: The Problem → The Solution → Key Outcomes → Six Control Planes → Who This Is For → Navigation
+- Uses the project's preferred framing: "drop-in overlay that restores cross-service telemetry and identity correlation in FedRAMP Moderate environments"
+
+### New Documents
+- **[Unique Features & Competitive Differentiation](https://whalermike.github.io/uiao-docs/docs/differentiation.html)** — comparison matrix: UIAO vs OpenZiti, Trestle, Commercial GRC, Native ICAM. 9-capability scoring table + deep comparison sections + references
+- **[Adapter Framework](https://whalermike.github.io/uiao-docs/docs/adapter-framework.html)** — concept, contract, adapter lifecycle diagram, planned adapters table, EVE-NG proof-of-concept with code skeleton, 5-step "build your own adapter" guide (629 lines)
+
+### Navigation Updates
+- Added "Overview" section to sidebar (Differentiation, Adapter Framework)
+- Added Adapter Framework to navbar Adapters dropdown
+
+---
+
 ## 2026-04-03 — Engine Fixes, v2.0.0 Releases, Branch Cleanup
 
 ### uiao-core Test Suite
