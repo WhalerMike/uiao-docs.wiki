@@ -23,7 +23,10 @@ These repositories are peers. Neither is subordinate to the other. They serve di
 | Visual assets (Gemini images) | `uiao-docs/docs/images/` | `uiao-docs` |
 | OSCAL JSON generation | `uiao-core` | `uiao-core` |
 | Adapter framework code | `uiao-core` | `uiao-core` |
-| Python generation engine | `uiao-core` | `uiao-core` |
+| Python generation engine | `uiao-core/src/` | `uiao-core` |
+| Generation inputs (YAML) | `uiao-core/generation-inputs/` | `uiao-core` |
+| JSON validation schemas | `uiao-core/schemas/` | `uiao-core` |
+| YAML data schemas (synced copy) | `uiao-core/data/` | `uiao-docs` (synced via `sync-data-to-core.yml`) |
 
 ## What This Means in Practice
 
@@ -66,6 +69,8 @@ Ask these questions in order:
 1. **Is this a how-to, workflow, or operational procedure?** → Wiki.
 2. **Is this conceptual, architectural, or specification content?** → Canon (`.qmd` in `uiao-docs/docs/`).
 3. **Is this machine-readable data or a generation artifact?** → `uiao-core` or `uiao-docs/data/`.
+   - YAML data schemas are authored in `uiao-docs/data/` and synced to `uiao-core/data/` automatically.
+   - Generation inputs (diagram YAML, visual manifests) live in `uiao-core/generation-inputs/` — these are code inputs, not documentation.
 4. **Does it already exist somewhere?** → Link to it. Do not copy it.
 
 If you are unsure, default to the canon. The wiki has a higher bar for new content: a new wiki page must describe something the canon cannot or should not cover (operational steps, environment-specific setup, CI/CD internals).

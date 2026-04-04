@@ -83,9 +83,13 @@ The `deploy.yml` workflow handles Gemini image generation:
 - All other diagrams → PlantUML
 - No file is processed by both pipelines
 
+## Current State
+
+As of April 2026, 44 PlantUML server-rendered diagrams are embedded across 23 `.qmd` files. 8 Gemini AI image placeholders remain in `leadership_briefing_v1.0.qmd` pending generation.
+
 ## YAML Diagram Registry
 
-The `data/diagrams.yml` file (273 lines) catalogs all diagrams in the repository with their metadata, pipeline assignment, and output paths.
+The `generation-inputs/diagrams.yaml` file in `uiao-core` catalogs diagram definitions with their metadata and pipeline assignment. In `uiao-docs`, the `data/diagrams.yml` file provides the documentation-side registry.
 
 ## Related
 
