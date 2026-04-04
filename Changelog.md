@@ -4,6 +4,20 @@ Notable documentation milestones and wiki updates. Newest entries first.
 
 ---
 
+## 2026-04-04 — uiao-core Final Polish
+
+### Directory Rename
+- Renamed `canon/` → `generation-inputs/` in uiao-core to eliminate naming confusion
+- Updated 29 files with path references (workflows, scripts, src/, tests/)
+- All 379 tests passing after rename
+
+### Cleanup
+- Removed `DIAGRAM-STANDARDS.md` from `generation-inputs/` (lives in uiao-docs)
+- Added "Intentional Exceptions" section to uiao-core README explaining `_quarto.yml` and `generation-inputs/`
+- Removed stale `mkdocs.*` mypy ignore from `pyproject.toml`
+
+---
+
 ## 2026-04-04 — Value-Focused Content & Homepage Rewrite
 
 ### Homepage Rewrite
