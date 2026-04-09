@@ -1,3 +1,7 @@
+> **Purpose:** Defines ownership boundaries, single-source-of-truth rules, and duplication policy across UIAO repositories.
+> **Audience:** Developers, contributors, and pipeline maintainers.
+> **Cross-Links:** [UIAO Canon (Read the Docs)](https://whalermike.github.io/uiao-docs) | [Source Repository](https://github.com/WhalerMike/uiao-docs)
+
 # Repository Ownership & SSOT Policy
 
 This page is the authoritative statement of where things live, who owns them, and why. When in doubt, return here.
