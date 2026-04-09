@@ -1,3 +1,7 @@
+> **Purpose:** The UIAO Contributor Wiki is the operational workbench for building and maintaining the UIAO documentation pipeline. It covers local setup, CI/CD workflows, style standards, diagram conventions, and troubleshooting.
+> **Audience:** Developers, contributors, and pipeline maintainers.
+> **Cross-Links:** [UIAO Canon (Read the Docs)](https://whalermike.github.io/uiao-docs) | [Source Repository](https://github.com/WhalerMike/uiao-docs)
+
 # UIAO Documentation Wiki
 
 This wiki is the operational guide for contributors to the [uiao-docs repository](https://github.com/WhalerMike/uiao-docs). It covers workflows, setup, CI/CD, and troubleshooting — not architecture, compliance theory, or documentation content. Those live in the [rendered site](https://whalermike.github.io/uiao-docs/docs/index.html).
